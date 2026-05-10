@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bro, Relax</title>
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#171a21;
+      --card2:#1e232d;
+      --text:#f4f7fb;
+      --muted:#9ba7b8;
+      --accent:#ff6b2c;
+      --accent2:#ffb347;
+      --good:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(255,107,44,.18), transparent 25%),
+        radial-gradient(circle at bottom left, rgba(34,197,94,.12), transparent 22%),
+        var(--bg);
+      color:var(--text);
+      padding:18px;
+    }
+    .wrap{max-width:960px;margin:auto}
+    .card{
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:22px;
+      margin:14px 0;
+      box-shadow:0 16px 40px rgba(0,0,0,.26);
+    }
+    .tag{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,107,44,.14);
+      color:#ffb088;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    h1{
+      margin:.2rem 0 1rem;
+      font-size:clamp(2.2rem,6vw,4.4rem);
+      line-height:1;
+    }
+    h2{margin:.2rem 0 1rem}
+    p{color:var(--muted);line-height:1.6}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;
+    }
+    .ghost{
+      background:#222835;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .message{
+      margin-top:14px;
+      background:#11151c;
+      border-left:4px solid var(--accent);
+      padding:16px;
+      border-radius:16px;
+      color:#e8edf5;
+      font-size:1.05rem;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:16px;
+    }
+    .modes{display:flex;gap:10px;flex-wrap:wrap}
+    .mode{
+      background:#222835;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:16px;
+      padding:12px 14px;
+      cursor:pointer;
+    }
+    .task{
+      display:inline-block;
+      background:rgba(34,197,94,.12);
+      color:#9ff0b8;
+      padding:12px 16px;
+      border-radius:16px;
+      margin:10px 0 14px;
+      font-weight:700;
+    }
+    .arena{
+      min-height:320px;
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      background:linear-gradient(180deg,#12161d,#1a202a);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .bubble{
+      position:absolute;
+      padding:14px 16px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#ff6b2c,#ff9f43);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      user-select:none;
+      animation:float 6.5s linear forwards;
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+    }
+    @keyframes float{
+      from{transform:translateY(40px);opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-320px);opacity:0}
+    }
+    .score{font-weight:800;color:#ffb347}
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+    }
+    .mini{
+      background:#11151c;
+      border-radius:18px;
+      padding:16px;
+      border:1px solid rgba(255,255,255,.05);
+    }
+    input[type="file"]{
+      width:100%;
+      padding:12px;
+      border-radius:14px;
+      background:#11151c;
+      color:#cfd7e3;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    audio{width:100%;margin-top:12px}
+    @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="tag">Mendkkk, Relax</div>
+      <h1>Brain garam zala ki thoda system cool kar.</h1>
+      <p>He app overthinking todnyasathi aahe. Jasta lecture nahi. Thoda roast, thoda reset, thoda music.</p>
+      <div class="row">
+        <button class="btn primary" onclick="roastMe()">Roast mode</button>
+        <button class="btn ghost" onclick="nextSupport()">Mendkk support</button>
+      </div>
+      <div id="mainMessage" class="message">Mendkk, tu problem solve karto ahes ka full documentary direct karto ahes?</div>
+    </section>
+
+    <section class="card grid">
+      <div>
+        <h2>Quick Reset</h2>
+        <p>Jevha dokyat khup load chalu asel tevha ek chhota action kar.</p>
+        <div id="task" class="task">Paani pi ani 10 second slow breathe kar.</div>
+        <div class="row">
+          <button class="btn primary" onclick="newTask()">Navi task</button>
+          <button class="btn ghost" onclick="nextSupport()">Ek line de</button>
+        </div>
+      </div>
+      <div>
+        <h2>Mode Select</h2>
+        <div class="modes">
+          <button class="mode" onclick="setMode('Calm down champion, sagla aajach solve karaycha nahi.')">Calm</button>
+          <button class="mode" onclick="setMode('Tu weak nahi bhau, fakta tired ahes.')">Tired</button>
+          <button class="mode" onclick="setMode('Sagla dokyat thevu nako. Thoda baher sod.')">Heavy head</button>
+          <button class="mode" onclick="setMode('Mendkkk, rest pan plan cha part asto.')">Recharge</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pop The Thoughts</h2>
+      <p>Negative thought disla ki tap kar. Jitke pop titka score.</p>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="score">Score: <span id="score">0</span></div>
+        <button class="btn primary" onclick="startGame()">Start Game</button>
+      </div>
+      <div id="arena" class="arena"></div>
+    </section>
+
+    <section class="card">
+      <h2>Music Zone</h2>
+      <p>Song play hot navhta mhanun ata direct file picker दिलाय. `Bairan` kiwa kontahi song select kar ani play kar.</p>
+      <input type="file" id="songFile" accept="audio/*" />
+      <audio id="player" controls></audio>
+      <p id="songText">File select keli ki song turant play hoil.</p>
+    </section>
+
+    <section class="card">
+      <h2>Locker Room Lines</h2>
+      <div class="cards">
+        <div class="mini">Mendkkk, itka load gheu nako. Engine garam hotay.</div>
+        <div class="mini">Aaj full sorted nasel tari chalel. Tu out nahi jhalas.</div>
+        <div class="mini">Tension kami, oxygen जास्त.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const roastLines = [
+      "Bhau, tu problem solve karto ahes ka full documentary direct karto ahes?",
+      "Itka analysis tar match referee pan kart nahi.",
+      "Calm down legend, sagla aajach solve karaycha nahi.",
+      "Tujha brain background madhye 47 tabs open thevtoy.",
+      "Scene itka serious nahiye jitka tu trailer banavtoy."
+    ];
+
+    const supportLines = [
+      "Tu weak nahi bhau, fakta tired ahes.",
+      "Sagla dokyat thevu nako. Thoda baher sod.",
+      "Rest gheun parat yenara banda weak nasto.",
+      "Aaj survive kelas tari pan enough aahe.",
+      "Mendkkkk, tu ekta nahiye. Thoda pause ghe."
+    ];
+
+    const tasks = [
+      "Paani pi ani 10 second slow breathe kar.",
+      "Face wash kar ani parat ye.",
+      "2 minute walk marun ye.",
+      "Phone side la thev ani shoulders relax kar.",
+      "Awadta song lav ani fakta aik.",
+      "10 pushups mar kiwa 10 deep breaths ghe."
+    ];
+
+    const thoughts = [
+      "What if sagla ulat zala?",
+      "Mi enough nahi",
+      "Ka itka load yetoy?",
+      "Sagla majhyamule bighadel",
+      "Mi overthink karto",
+      "He sodvayla jamnar ka?"
+    ];
+
+    let score = 0;
+    let timer;
+
+    function roastMe() {
+      mainMessage.textContent = roastLines[Math.floor(Math.random() * roastLines.length)];
+    }
+
+    function nextSupport() {
+      mainMessage.textContent = supportLines[Math.floor(Math.random() * supportLines.length)];
+    }
+
+    function setMode(text) {
+      mainMessage.textContent = text;
+    }
+
+    function newTask() {
+      task.textContent = tasks[Math.floor(Math.random() * tasks.length)];
+    }
+
+    function startGame() {
+      clearInterval(timer);
+      arena.innerHTML = "";
+      timer = setInterval(spawnThought, 850);
+      setTimeout(() => clearInterval(timer), 10000);
+    }
+
+    function spawnThought() {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = thoughts[Math.floor(Math.random() * thoughts.length)];
+      bubble.style.left = Math.random() * 68 + "%";
+      bubble.style.top = "260px";
+      bubble.onclick = () => {
+        score++;
+        document.getElementById("score").textContent = score;
+        bubble.remove();
+        mainMessage.textContent = "Nice bhau. Ek negative thought la watt lagli.";
+      };
+      arena.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 6500);
+    }
+
+    const songFile = document.getElementById("songFile");
+    const player = document.getElementById("player");
+    const songText = document.getElementById("songText");
+
+    songFile.addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      player.src = url;
+      player.play();
+      songText.textContent = "Now playing: " + file.name;
+    });
+  </script>
+</body>
+</html>
